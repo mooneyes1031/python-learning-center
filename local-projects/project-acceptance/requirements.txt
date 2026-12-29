@@ -1,0 +1,5 @@
+# QueuePilot / VaultDrop / PulseBoard 验收测试与参考实现依赖（Python 3.11+）
+fastapi>=0.115
+httpx>=0.27
+python-multipart>=0.0.9
+pytest>=8.0

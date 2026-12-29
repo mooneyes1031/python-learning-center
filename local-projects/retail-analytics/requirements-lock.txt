@@ -1,0 +1,7 @@
+# 固定教学验证环境版本（要求 Python 3.12+）
+# Python 3.11 请使用 requirements.txt，由 pip 解析兼容版本。
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+duckdb==2.0.1
+pytest==9.2.0

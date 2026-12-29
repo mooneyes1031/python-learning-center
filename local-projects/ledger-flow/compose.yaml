@@ -1,0 +1,32 @@
+services:
+  ledger-flow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8010:8000"
+    environment:
+      LEDGER_DATABASE_PATH: /data/ledger-flow.db
+      # 容器内执行 `python -m ledger_flow migrate` 时默认迁移同一个数据卷里的数据库
+      LEDGER_ALEMBIC_URL: sqlite:////data/ledger-flow.db
+    volumes:
+      - ledger-data:/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2)"
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  ledger-data:

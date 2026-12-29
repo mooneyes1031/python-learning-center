@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light;
+
+  --ink: #17212b;
+  --ink-soft: #243240;
+  --paper: #f2eee5;
+  --paper-deep: #e7e1d4;
+  --surface: #fffdf8;
+  --surface-soft: #f8f4eb;
+  --surface-muted: #ede8dc;
+
+  --muted: #4f5b67;
+  --muted-soft: #586470;
+  --line: rgba(23, 33, 43, 0.14);
+  --line-strong: rgba(23, 33, 43, 0.28);
+
+  /* Primary accent: Python blue. Kept under the --node-* names so shared component styles follow the theme. */
+  --node: #2b649b;
+  --node-deep: #1f4e79;
+  --node-soft: #e1edf7;
+  --py-blue: #2b649b;
+  --py-navy: #142a40;
+  --teal: #0d6b63;
+  --teal-soft: #dcefeb;
+  --gold: #b7791f;
+  --gold-deep: #8f5c12;
+  --gold-bright: #e0a84a;
+  --gold-soft: #f7ead2;
+  --green: #286c49;
+  --green-soft: #e1f0e6;
+  --danger: #a83228;
+
+  --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 7px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(18, 35, 52, 0.07);
+  --shadow-md: 0 14px 36px rgba(18, 35, 52, 0.09);
+  --shadow-lg: 0 30px 84px rgba(14, 28, 44, 0.2);
+
+  --container: 1200px;
+  --header-height: 76px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --tok-comment: #8ea3b8;
+  --tok-string: #e9bd76;
+  --tok-number: #8fd6c8;
+  --tok-keyword: #ff9b8c;
+  --tok-builtin: #8fc0ff;
+  --tok-decorator: #d9b8ff;
+}

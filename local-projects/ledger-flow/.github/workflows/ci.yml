@@ -1,0 +1,36 @@
+name: ledger-flow-ci
+
+on:
+  push:
+    paths:
+      - "**"
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements-lock.txt
+      - name: Run pytest
+        run: python -m pytest -q
+      - name: Run demo CLI
+        run: python -m ledger_flow demo --out-dir reports
+      - name: Run Alembic upgrade on SQLite
+        run: python -m ledger_flow migrate --url sqlite:///ci-migrate.db
+      - name: Validate compose file
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          text = Path("compose.yaml").read_text(encoding="utf-8")
+          assert "services:" in text and "ledger-flow:" in text
+          print("compose.yaml basic check passed")
+          PY

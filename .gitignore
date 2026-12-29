@@ -1,0 +1,29 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+blob-report/
+
+# 编辑器、系统文件与本地密钥
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# 本地 Python 项目
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+local-projects/ledger-flow/reports/
+local-projects/ledger-flow/var/
+local-projects/ledger-flow/*.db
+local-projects/ledger-flow/*.sqlite3
+local-projects/retail-analytics/reports/
+local-projects/retail-analytics/reports-failed/

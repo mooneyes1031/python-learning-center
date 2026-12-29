@@ -335,6 +335,8 @@ npm run test:e2e:preview
 
 `npm run test:content` 需要 pandas / matplotlib / DuckDB / pytest / FastAPI / SQLAlchemy / Alembic：先在 `local-projects/retail-analytics/` 激活虚拟环境再执行，或用 `PYTHON=/path/to/python` 指定解释器（建议同时安装 `local-projects/retail-analytics/requirements.txt` 与 `local-projects/ledger-flow/requirements.txt`，可用 `requirements-lock.txt` 固定版本）。它会转译整棵 `src/data` 模块树，先编译全站所有 Python 代码块（语法错误直接失败；练习场参考/初始代码与带 `lang: 'sql'` 的测验代码单独校验），再逐条执行速查示例并比对输出（58 条直接执行并比对输出、3 条运行 pytest、3 条 CLI 命令仅检查示例与输出非空），按顺序执行全部 40 节课程的 97 段 Python 示例（多文件测试示例落盘后用 pytest 运行、`python -m` 模块入口与独立脚本实跑、Alembic `env.py` 在临时项目里真实执行 `upgrade head`，pandas 课程复用 `local-projects/retail-analytics/data/` 的样例数据与项目函数生成上下文）与 4 个专题的 15 段示例，最后真实运行一次 RetailPulse 流水线并对照样例基准。
 
+`npm run test:budget` 的预算定义在 `scripts/check-build-budget.mjs`：首屏 JS、首屏 CSS、最大单个 JS 分块与全部 JS/CSS 分块按 gzip 计，分别不超过 560 kB、40 kB、200 kB 与 680 kB；`index.html` 按原始字节不超过 5 kB。当前构建实测为 467.5 kB、24.8 kB、172.8 kB、569.8 kB 与 1.6 kB；Pyodide 运行时（约 12.9 MB）不在首屏加载，首次点击运行后从同源 `/pyodide/` 懒加载。
+
 CI 配置在 `.github/workflows/ci.yml`：`web` 跑 lint / typecheck / Vitest / 练习场离线校验 / build / 构建体积预算；`retail-analytics` 在 Python 3.11、3.12（锁定依赖）与 3.14 上安装依赖并连续运行两次流水线；`content-examples` 安装 retail-analytics 与 ledger-flow 两份锁定依赖后跑内容示例校验；`ledger-flow` 在 Python 3.12 上安装锁定依赖并运行 pytest（50 条）、CLI 演示与 SQLite 上的 Alembic 迁移；`project-acceptance` 在 Python 3.12 上安装验收包锁定依赖并运行 55 条规范项目验收测试；`e2e` 用 Playwright 自带 Chromium 分别跑开发服务器与生产预览两套端到端测试（含 axe 无障碍审计）。GitHub Actions 云端运行无法在本机实际触发，已用相同命令在本地等价验证（含全新 venv 按 `requirements-lock.txt` 安装）；同一套 20 项 E2E 与无障碍审计另已在本机 Windows 上分别用 Chrome、Edge、Firefox 与 WebKit 四个引擎跑通。
 
 ### 单元测试（122 项）
@@ -375,6 +377,12 @@ CI 配置在 `.github/workflows/ci.yml`：`web` 跑 lint / typecheck / Vitest / 
 - 从主要入口递归访问站内链接，确认没有 404 或渲染失败的页面
 - 1440px 桌面宽度、390px 移动端宽度及 1041–1201px 页头断点区间下关键页面无横向溢出（含 `/paths?path=career`、`/learn/python-sql-window-cte`、`/learn/python-ci-collab`、`/quiz/sql`、`/quiz/workflow`、`/topics/python-docker-deployment`、`/topics/python-job-search` 与 `/practice?task=latest-entry-per-account`）
 - 320px 超窄屏下含长代码片段的课程、项目、专题、测验详情页与学习路线页无横向溢出（含全部数据分析课程、SQL 与工程协作课程、LedgerFlow 与 RetailPulse 本地项目页）
+
+### 版本管理与本地 Git 基线
+
+- 根目录是本地 Git 仓库（`main` 分支），整个项目（含 `local-projects/`）由根仓库统一跟踪，不再包含嵌套 Git 仓库；`node_modules/`、`dist/`、Playwright 测试产物、Python 虚拟环境与缓存、运行报告目录以及 `.env` 已写入 `.gitignore`。
+- 基线提交覆盖前端源码、课程/专题/速查数据、练习场、E2E 与校验脚本、本地 Python 项目以及 `.github/workflows/ci.yml`；当前仅有本地提交，未配置远端仓库，也未推送到任何托管平台。
+- 提交前建议在本地完整运行上文“测试与质量”中的命令与三个本地 Python 项目的 pytest；GitHub Actions 工作流只在云端运行，本地以相同命令等价验证。
 
 ## 说明
 
